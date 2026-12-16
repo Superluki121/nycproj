@@ -1,0 +1,73 @@
+venue_id,venue_name,rolle,rang,distanz_m,gtfs_stop_id,station_complex_id,station_name,routes,complex_key
+arthur_ashe,Arthur Ashe Stadium,haupt,1,544.0,702,448,Mets-Willets Point,7 7X,702
+arthur_ashe,Arthur Ashe Stadium,nachbar,2,758.0,705,449,111 St,7,705
+barclays_center,Barclays Center,nachbar,1,199.0,236,339,Bergen St,2 3 4,236
+barclays_center,Barclays Center,haupt,2,242.0,D24,617,Atlantic Av-Barclays Ctr,B Q,235+D24+R31
+barclays_center,Barclays Center,haupt,3,273.0,235,617,Atlantic Av-Barclays Ctr,2 3 4 5,235+D24+R31
+barclays_center,Barclays Center,haupt,4,311.0,R31,617,Atlantic Av-Barclays Ctr,D N R W,235+D24+R31
+barclays_center,Barclays Center,nachbar,5,409.0,A43,176,Lafayette Av,A C,A43
+barclays_center,Barclays Center,nachbar,6,502.0,G36,292,Fulton St,G,G36
+barclays_center,Barclays Center,nachbar,7,668.0,D25,41,7 Av,B Q,D25
+barclays_center,Barclays Center,nachbar,8,761.0,234,337,Nevins St,2 3 4 5,234
+barclays_center,Barclays Center,nachbar,9,810.0,A44,177,Clinton-Washington Avs,A C,A44
+barclays_center,Barclays Center,nachbar,10,876.0,R32,28,Union St,D N R W,R32
+barclays_center,Barclays Center,nachbar,11,897.0,237,340,Grand Army Plaza,2 3 4,237
+barclays_center,Barclays Center,nachbar,12,945.0,G35,291,Clinton-Washington Avs,G,G35
+citi_field,Citi Field,haupt,1,276.0,702,448,Mets-Willets Point,7 7X,702
+coney_island_amphitheater,Coney Island Amphitheater,haupt,1,677.0,D43,58,Coney Island-Stillwell Av,D F FX N Q,D43
+coney_island_amphitheater,Coney Island Amphitheater,nachbar,2,969.0,D42,57,W 8 St-NY Aquarium,F FX Q,D42
+forest_hills_stadium,Forest Hills Stadium,haupt,1,334.0,G08,261,Forest Hills-71 Av,E F FX M R,G08
+forest_hills_stadium,Forest Hills Stadium,nachbar,2,849.0,G09,262,67 Av,E F M R,G09
+forest_hills_stadium,Forest Hills Stadium,nachbar,3,892.0,F07,260,75 Av,E F FX,F07
+governors_ball,Governors Ball (Flushing Meadows Corona Park),haupt,1,908.0,702,448,Mets-Willets Point,7 7X,702
+kings_theatre,Kings Theatre,haupt,1,617.0,D29,45,Beverley Rd,Q,D29
+kings_theatre,Kings Theatre,haupt,2,664.0,D28,44,Church Av,B Q,D28
+kings_theatre,Kings Theatre,nachbar,3,746.0,245,357,Beverly Rd,2 5,245
+kings_theatre,Kings Theatre,nachbar,4,777.0,D30,46,Cortelyou Rd,Q,D30
+kings_theatre,Kings Theatre,nachbar,5,865.0,244,356,Church Av,2 5,244
+louis_armstrong,Louis Armstrong Stadium,haupt,1,675.0,702,448,Mets-Willets Point,7 7X,702
+louis_armstrong,Louis Armstrong Stadium,nachbar,2,748.0,705,449,111 St,7,705
+maimonides_park,Maimonides Park,haupt,1,426.0,D43,58,Coney Island-Stillwell Av,D F FX N Q,D43
+maimonides_park,Maimonides Park,nachbar,2,745.0,D42,57,W 8 St-NY Aquarium,F FX Q,D42
+msg,Madison Square Garden,haupt,1,198.0,128,318,34 St-Penn Station,1 2 3,128
+msg,Madison Square Garden,haupt,2,199.0,A28,164,34 St-Penn Station,A C E,A28
+msg,Madison Square Garden,nachbar,3,365.0,129,319,28 St,1 2,129
+msg,Madison Square Garden,nachbar,4,471.0,R17,607,34 St-Herald Sq,N Q R W,D17+R17
+msg,Madison Square Garden,nachbar,5,478.0,D17,607,34 St-Herald Sq,B D F FX M,D17+R17
+msg,Madison Square Garden,nachbar,6,643.0,A30,165,23 St,A C E,A30
+msg,Madison Square Garden,nachbar,7,684.0,R18,13,28 St,N Q R W,R18
+msg,Madison Square Garden,nachbar,8,727.0,R16,611,Times Sq-42 St,N Q R W,127+725+902+A27+R16
+msg,Madison Square Garden,nachbar,9,729.0,127,611,Times Sq-42 St,1 2 3,127+725+902+A27+R16
+msg,Madison Square Garden,nachbar,10,733.0,725,611,Times Sq-42 St,7 7X,127+725+902+A27+R16
+msg,Madison Square Garden,nachbar,11,739.0,130,320,23 St,1 2,130
+msg,Madison Square Garden,nachbar,12,818.0,A27,611,42 St-Port Authority Bus Terminal,A C E,127+725+902+A27+R16
+msg,Madison Square Garden,nachbar,13,849.0,D18,228,23 St,F FX M,D18
+msg,Madison Square Garden,nachbar,14,851.0,D16,609,42 St-Bryant Pk,B D F FX M,724+D16
+msg,Madison Square Garden,nachbar,15,858.0,902,611,Times Sq-42 St,GS,127+725+902+A27+R16
+msg,Madison Square Garden,nachbar,16,934.0,726,471,34 St-Hudson Yards,7 7X,726
+radio_city,Radio City Music Hall,haupt,1,186.0,D15,225,47-50 Sts-Rockefeller Ctr,B D F FX M,D15
+radio_city,Radio City Music Hall,nachbar,2,347.0,D14,277,7 Av,B D E,D14
+radio_city,Radio City Music Hall,nachbar,3,349.0,R15,10,49 St,N Q R W,R15
+radio_city,Radio City Music Hall,nachbar,4,377.0,126,316,50 St,1 2,126
+radio_city,Radio City Music Hall,nachbar,5,403.0,F12,276,5 Av/53 St,E F FX,F12
+radio_city,Radio City Music Hall,nachbar,6,491.0,B10,224,57 St,F M,B10
+radio_city,Radio City Music Hall,nachbar,7,522.0,R14,9,57 St-7 Av,N Q R W,R14
+radio_city,Radio City Music Hall,nachbar,8,573.0,A25,162,50 St,A C E,A25
+radio_city,Radio City Music Hall,nachbar,9,689.0,902,611,Times Sq-42 St,GS,127+725+902+A27+R16
+radio_city,Radio City Music Hall,nachbar,10,707.0,724,609,5 Av,7 7X,724+D16
+radio_city,Radio City Music Hall,nachbar,11,749.0,D16,609,42 St-Bryant Pk,B D F FX M,724+D16
+radio_city,Radio City Music Hall,nachbar,12,753.0,630,612,51 St,4 6 6X,630+F11
+radio_city,Radio City Music Hall,nachbar,13,775.0,R13,8,5 Av/59 St,N R W,R13
+radio_city,Radio City Music Hall,nachbar,14,807.0,901,610,Grand Central-42 St,GS,631+723+901
+radio_city,Radio City Music Hall,nachbar,15,820.0,127,611,Times Sq-42 St,1 2 3,127+725+902+A27+R16
+radio_city,Radio City Music Hall,nachbar,16,820.0,725,611,Times Sq-42 St,7 7X,127+725+902+A27+R16
+radio_city,Radio City Music Hall,nachbar,17,821.0,R16,611,Times Sq-42 St,N Q R W,127+725+902+A27+R16
+radio_city,Radio City Music Hall,nachbar,18,873.0,A27,611,42 St-Port Authority Bus Terminal,A C E,127+725+902+A27+R16
+radio_city,Radio City Music Hall,nachbar,19,931.0,125,614,59 St-Columbus Circle,1 2,125+A24
+radio_city,Radio City Music Hall,nachbar,20,934.0,A24,614,59 St-Columbus Circle,A B C D,125+A24
+radio_city,Radio City Music Hall,nachbar,21,952.0,631,610,Grand Central-42 St,4 5 6 6X,631+723+901
+radio_city,Radio City Music Hall,nachbar,22,961.0,F11,612,Lexington Av/53 St,E F FX,630+F11
+yankee_stadium,Yankee Stadium,haupt,1,181.0,414,604,161 St-Yankee Stadium,4,414+D11
+yankee_stadium,Yankee Stadium,haupt,2,194.0,D11,604,161 St-Yankee Stadium,B D,414+D11
+yankee_stadium,Yankee Stadium,nachbar,3,774.0,413,388,167 St,4,413
+yankee_stadium,Yankee Stadium,nachbar,4,801.0,D10,218,167 St,B D,D10
