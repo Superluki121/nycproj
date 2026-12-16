@@ -1,0 +1,13 @@
+venue_id,name,borough,lat,lon,capacity,event_types,hauptstation_gtfs,koord_status,retrosheet_park_id,tm_venue_ids,setlistfm_venue_ids
+yankee_stadium,Yankee Stadium,Bronx,40.8296,-73.9262,46500,baseball;soccer;concert,414;D11,ungeprueft,NYC21,,
+governors_ball,Governors Ball (Flushing Meadows Corona Park),Queens,40.7465,-73.8445,45000,festival,702,ungeprueft,,,
+citi_field,Citi Field,Queens,40.7571,-73.8458,42000,baseball;concert,702,ungeprueft,NYC20,,
+arthur_ashe,Arthur Ashe Stadium,Queens,40.7498,-73.8467,23700,tennis,702,ungeprueft,,,
+msg,Madison Square Garden,Manhattan,40.7505,-73.9934,20000,basketball;hockey;concert,128;A28,ungeprueft,,,
+barclays_center,Barclays Center,Brooklyn,40.6826,-73.9754,19000,basketball;concert,235;D24;R31,ungeprueft,,,
+louis_armstrong,Louis Armstrong Stadium,Queens,40.7487,-73.8474,14000,tennis,702,ungeprueft,,,
+forest_hills_stadium,Forest Hills Stadium,Queens,40.7199,-73.8477,14000,concert,G08,ungeprueft,,,
+maimonides_park,Maimonides Park,Brooklyn,40.5745,-73.9845,9500,baseball,D43,ungeprueft,,,
+radio_city,Radio City Music Hall,Manhattan,40.7600,-73.9800,6000,concert;show,D15,ungeprueft,,,
+coney_island_amphitheater,Coney Island Amphitheater,Brooklyn,40.5729,-73.9866,5000,concert;show,D43,ungeprueft,,,
+kings_theatre,Kings Theatre,Brooklyn,40.6461,-73.9577,3000,concert;show,D28;D29,ungeprueft,,,
