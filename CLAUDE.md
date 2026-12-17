@@ -1,30 +1,46 @@
-# CLAUDE.md
+# CLAUDE.md: Projekt nycproj (ZDT, DHSN, WiSe 2026/27)
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Diese Datei liest Claude Code bei jedem Start. Sie beschreibt Ziel, Regeln und Stand des Projekts.
+Verbindlich sind die Entscheidungen in `docs/entscheidungen.md` (neueste oben). Der Arbeitsstand steht in `docs/stand.md`.
+Wenn etwas in älteren Dateien (README, alte Notebooks, Übergabedokumente) dem Log widerspricht, gilt das Log.
 
-## Project
+@docs/entscheidungen.md
+@docs/stand.md
 
-`nycproj` collects NYC-area event data (Ticketmaster, and planned Setlist.fm / NYC Open Data via Socrata) into raw/interim/processed data layers for later analysis. Very early stage: one working source script, no tests yet, README/notebooks/venues config still empty.
+## Projekt in drei Sätzen
 
-## Commands
+Gruppenprojekt (Lukian, Jonas, Lennox, Eric) im Modul Zukunftswerkstatt Digitale Transformation, betreut von Prof. Tschöke und Prof. Büch.
+Wir sagen die stündliche **U-Bahn-Nachfrage (Einstiege)** an Stationen rund um Großveranstaltungen in New York City vorher.
+Kernfrage: Wie stark verbessern Event-Merkmale die Vorhersage gegenüber einer Baseline ohne Events?
 
-Package manager is `uv` (build backend `uv_build`), Python >=3.12.
+Gemessen wird **Nachfrage**, nicht Auslastung (keine Kapazitätsdaten). Kein Produktivsystem, keine Echtzeit, keine Kausalanalyse.
 
-- Install deps: `uv sync`
-- Run a script: `uv run python src/nycproj/sources/ticketmaster_snapshot.py`
-- Lint: `uv run ruff check .`
-- Jupyter (dev dep): `uv run jupyter lab`
+## Server und Verzeichnisse
 
-No test suite exists yet.
+- Server: Ubuntu-VPS `superluki121.de`, 8 Kerne, ca. 15,6 GiB RAM. Jeder arbeitet mit eigenem Account über VS Code Remote-SSH.
+- Repo: `~/nycproj` je Person, Branch heißt **`master`** (nicht `main`). Deploy-Checkout für Dienste: `/srv/nycproj/app`.
+- Daten: `/srv/nycproj/data/{raw,interim,processed}`, Pfad über Umgebungsvariable `NYCPROJ_DATA` (siehe `src/nycproj/config.py`). `data/` ist nie im Repo.
+- API-Keys: `/srv/nycproj/.env` (640, `nycbot:nycproj`). Niemals Keys ins Repo, in Logs oder in Ausgaben schreiben.
+- Wiederkehrende Abrufe laufen als Systemnutzer `nycbot` per systemd-Timer (aktuell nur Ticketmaster, täglich 04:00).
 
-## Architecture
+## Technische Regeln
 
-- `src/nycproj/config.py` — central config. Defines `DATA_DIR` (from env var `NYCPROJ_DATA`, default `/srv/nycproj/data`) with `RAW`/`INTERIM`/`PROCESSED` subdirs, and loads `.env` from **`DATA_DIR.parent/.env`** (not the repo root). Required env vars: `SETLISTFM_API_KEY`, `SOCRATA_APP_TOKEN`, `TICKETMASTER_API_KEY` (accessed via `os.environ[...]`, so missing vars raise `KeyError` at import time). Note `.env.example` currently lists only `SETLISTFM_API_KEY` and `TICKETMASTER_API_KEY` — `SOCRATA_APP_TOKEN` must be added when the Socrata source is added.
-- `src/nycproj/sources/` — one script per external data source. Each is a standalone daily-snapshot script (reads its own env vars directly via `os.environ`, not via `config.py`), writes newline-free JSON pages under `RAW/<source>/date=YYYY-MM-DD/`, using a write-to-`.tmp`-then-`rename` pattern so a crash never leaves a partial file in place.
-  - `ticketmaster_snapshot.py`: pulls the Ticketmaster Discovery API for a 20-mile radius around Greenpoint (covers all five boroughs + MetLife/Long Island). Because the API hard-caps at ~1000 results per query, the date range is split into weekly slices, and any slice still over 1000 results recursively bisects (up to `MAX_SPLIT` times). Venue filtering by borough/city is intentionally deferred to `config/venues_nyc.csv` (not yet populated) rather than done at fetch time.
-- `config/venues_nyc.csv` — post-hoc venue allowlist/filter, applied downstream of raw ingestion (currently empty).
-- Data itself (`data/`, `*.parquet`, `.env`) is gitignored — this repo holds only code/config, not data.
+- Python-Umgebung mit **uv** (`pyproject.toml`, `uv.lock`). Pakete mit `uv add`, nicht mit pip ins System.
+- Datenformat **CSV + pandas**, auch für Joins. **Kein Parquet als Arbeitsformat, kein DuckDB.** (Falls etwas im README noch anders steht: veraltet.)
+- Rohdaten in `raw/` werden **nie verändert**. Ergebnisse gehen nach `interim/` bzw. `processed/`.
+- Große Dateien (U-Bahn ca. 120 Mio. Zeilen, ca. 18 GB) passen nicht in den RAM: **chunkweise lesen** (`chunksize`, `usecols`, `dtype`), sofort filtern und aggregieren.
+- Datumsformate immer **explizit** parsen (MTA-Bulk-CSV `MM/DD/YYYY`, API ISO 8601, setlist.fm `dd-MM-yyyy`). Alle Zeiten nach `America/New_York`.
+- Jeden Abruf gegen eine **unabhängige Sollgröße** prüfen (Socrata: `$select=count(*)`). HTTP 200 oder plausible Dateigröße beweisen nichts. `$limit` schneidet stillschweigend ab.
+- Temporärdateien im Zielverzeichnis anlegen (wegen Default-ACLs), unvollständige Altdateien vor einem Neulauf löschen.
+- Lange Läufe in **tmux** starten.
+- Notebooks laufen über `nbstripout` (keine Outputs im Repo). Wiederverwendbares gehört in `src/nycproj/`.
+- Alle gelernten Transformationen (Skalierung, Mittelwerte, Baselines) **nur auf Trainingsdaten** fitten. Keine Event-Infos verwenden, die zum Vorhersagezeitpunkt nicht bekannt wären (z. B. tatsächliche Zuschauerzahl).
 
-## Conventions
+## Arbeitsweise mit Claude
 
-- Source comments/docstrings in `ticketmaster_snapshot.py` are written in German; match that when editing the file.
+- Konzepte zuerst **ohne Code** und in einfacher Sprache erklären, damit das Team Entscheidungen selbst verteidigen kann. Code erst, wenn danach gefragt wird.
+- In allen Texten **keine langen Gedankenstriche** (Em-Dashes) verwenden.
+- Beispielzahlen in Erklärungen klar als illustrativ kennzeichnen.
+- Vor Befehlen mit `sudo`, Löschungen oder Änderungen an systemd/SSH kurz bestätigen lassen.
+- **Neue Entscheidungen sofort ins Log eintragen**: neuer Eintrag oben in `docs/entscheidungen.md` (Datum, Entscheidung, Begründung, was wegfällt). Ändert sich der Arbeitsstand, `docs/stand.md` anpassen. Danach committen mit einer Nachricht wie `docs: Entscheidung <Kurztitel>`.
+- Ältere Einträge im Log nicht löschen. Wird eine Entscheidung ersetzt, beim alten Eintrag "ersetzt durch <Datum>" ergänzen.
