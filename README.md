@@ -9,7 +9,7 @@ Concerts and major sports events cause short, sharp peaks in subway demand. This
 investigates at which stations and at what times demand rises around such events, and how well
 hourly demand per station can be predicted from time of day, day of week and scheduled events.
 
-The analysis works at station level (hourly entries per station). Events are mapped to the
+The analysis works at station level (hourly entries per station complex). Events are mapped to the
 affected stations via a radius around each venue. The project measures ridership (people who
 actually entered), not available capacity.
 
@@ -24,10 +24,12 @@ Research questions:
 - **Mode:** subway only
 - **Period:** January 2024 to December 2025 (2020 to 2022 excluded due to the pandemic). Data is
   frozen at a fixed cut-off for reproducibility.
-- **Events:** concerts, sports and large festivals at venues with subway access, e.g. Madison Square
-  Garden, Barclays Center, Yankee Stadium, Citi Field, USTA Billie Jean King National Tennis Center
-  (US Open), Forest Hills Stadium, Maimonides Park, Radio City Music Hall, Coney Island Amphitheater,
-  Kings Theatre, Avant Gardner, Governors Ball and Global Citizen Festival
+- **Events:** concerts, sports and large festivals at venues with subway access and a capacity of
+  at least 14,000: Yankee Stadium, Citi Field, Madison Square Garden, Barclays Center,
+  USTA Billie Jean King National Tennis Center (Arthur Ashe and Louis Armstrong Stadium, US Open),
+  Forest Hills Stadium, Columbia Lawrence A. Wien Stadium, Governors Ball and Global Citizen Festival
+- **Venue table:** `config/venues_nyc.csv` also lists smaller venues (e.g. Radio City Music Hall,
+  Kings Theatre); they are marked `im_scope = nein` and are not part of the analysis
 - **Excluded:** street fairs and small events, construction work, weather events
 
 ### Approach
@@ -49,17 +51,74 @@ Research questions:
 | MLB Stats API | Baseball games | planned |
 | ESPN API | Basketball, hockey, soccer and college sports | planned |
 | Manual table | Events without an API (US Open, festivals) | planned |
+| OpenStreetMap / Wikidata | Venue coordinates | done (`config/venues_nyc.csv`) |
 
 ### Status
 
-Early stage: subway raw data downloaded, one working event source (Ticketmaster), no tests yet,
-venue table (`config/venues_nyc.csv`) still empty.
+Early stage: subway raw data downloaded, one working event source (Ticketmaster), venue table
+(`config/venues_nyc.csv`) with capacities and coordinates in place. Next: mapping subway station
+complexes to venues by distance (`config/venue_stations.csv`). No tests yet.
 
 ## Setup
+
+### First-time setup (team members on the server)
+
+1. **Connect via VS Code:** install the *Remote - SSH* extension locally, then
+   `F1` → *Remote-SSH: Connect to Host* → `nycproj`.
+2. **Check group membership:** run `groups` in the terminal. `nycproj` must be listed;
+   if it is not, log out and back in (in VS Code: *Remote-SSH: Kill VS Code Server on Host*).
+3. **Install uv** (once per user, ends up in `~/.local/bin`):
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+   Open a new terminal afterwards so `uv` is on the `PATH`.
+4. **Clone the repository** (default branch is `master`):
+   ```bash
+   git clone <repo-url> ~/nycproj
+   cd ~/nycproj
+   ```
+5. **Create the environment:**
+   ```bash
+   uv sync
+   ```
+   This installs Python and all packages exactly as pinned in `uv.lock`.
+6. **Enable notebook output stripping** (local git setting, not shared via the repo):
+   ```bash
+   uv run nbstripout --install
+   ```
+7. **VS Code extensions:** install *Python* and *Jupyter* **on the server**
+   ("Install in SSH: nycproj"). In a notebook, choose *Select Kernel* → `.venv` in `~/nycproj`.
+8. **Check that everything works:**
+   ```bash
+   uv run python -c "from nycproj.config import RAW; print(RAW)"
+   ```
+   Expected output: `/srv/nycproj/data/raw`
+
+On the server, the data (`/srv/nycproj/data`) and API keys (`/srv/nycproj/.env`) already exist.
+Do **not** create your own `.env` there.
+
+### After pulling changes
+
+```bash
+git pull
+uv sync    # needed whenever pyproject.toml or uv.lock changed
+```
+
+### Adding a package
+
+```bash
+uv add <package>          # runtime dependency
+uv add --dev <package>    # dev tools (linters, notebook kernel, ...)
+```
+
+Commit `pyproject.toml` and `uv.lock` together.
+
+### Local setup (outside the server, optional)
 
 ```bash
 uv sync
 cp .env.example .env   # fill in API keys, then move it to DATA_DIR.parent/.env
+export NYCPROJ_DATA=/path/to/your/data
 ```
 
 Configuration (`src/nycproj/config.py`):
@@ -84,10 +143,10 @@ happens downstream via `config/venues_nyc.csv`, not at fetch time.
 
 ```bash
 uv run ruff check .
-uv run jupyter lab
 ```
 
-Notebooks are stripped of output via `nbstripout`; reusable code goes into `src/nycproj/`.
+Notebooks live in `notebooks/` and are run in VS Code (Jupyter extension, kernel `.venv`).
+They are stripped of output via `nbstripout`; reusable code goes into `src/nycproj/`.
 
 ## Team
 
