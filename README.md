@@ -52,9 +52,9 @@ Research questions:
 |---|---|---|
 | data.ny.gov (Socrata) | MTA Subway Hourly Ridership (`wujg-7c2s`, `5wq4-mkjj`) | downloaded |
 | Ticketmaster Discovery API | Daily snapshots of current and upcoming events | working (daily since 2026-09-14) |
-| Setlist.fm API | Historical concerts | access validated, backfill planned |
-| MLB Stats API | Baseball games (Yankees, Mets, Brooklyn Cyclones) | script ready, backfill pending |
-| sportsdataverse-data (GitHub) | Basketball, hockey, college basketball and football | script ready, backfill pending |
+| Setlist.fm API | Historical concerts | script ready, backfill pending |
+| MLB Stats API | Baseball games (Yankees, Mets, Brooklyn Cyclones) | downloaded (473 games) |
+| sportsdataverse-data (GitHub) | Basketball, hockey, college basketball and football | downloaded (410 games) |
 | Manual table | Everything else (US Open, festivals, soccer, UFC, boxing, trade fairs) | planned |
 | OpenStreetMap / Wikidata | Venue coordinates | done (`config/venues_nyc.csv`) |
 
@@ -152,6 +152,14 @@ uv run python -m nycproj.sources.sports_events
 Fetches all games at our venues from January 2024 to December 2025 (MLB Stats API and
 sportsdataverse-data, no key needed). Raw data goes to `raw/mlb/` and `raw/sportsdataverse/`, the
 event tables to `interim/events/mlb.csv` and `interim/events/sportsdataverse.csv`. An aborted run can simply be restarted.
+
+```bash
+uv run python -m nycproj.sources.setlistfm_concerts --find-venues   # once, then check the column "use"
+uv run python -m nycproj.sources.setlistfm_concerts
+```
+
+Fetches concerts from setlist.fm to `interim/events/setlistfm.csv`, one row per venue and evening.
+setlist.fm has no times: start and end are assumptions, see the docstring of the script.
 
 ## Development
 

@@ -24,7 +24,7 @@ Diese Datei wird bei Änderungen überschrieben. Die Begründungen stehen in `do
 1. **Filter-Skript U-Bahn** (`raw` nach `interim`): chunkweise, Januar 2024 bis Dezember 2025, nur die 25 Stationen aus `config/venue_stations.csv`, `transit_mode == "subway"`, `ridership` pro `station_complex_id` und Stunde summieren. ID als Text lesen.
 2. **Plausibilitätscheck** an bekannten Event-Abenden (Peak nach Spielende sichtbar?).
 3. Governors-Ball-Koordinate prüfen (liegt in der Parkmitte, nächste Station 1212 m).
-4. **Event-Backfill** 01/2024 bis 12/2025: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte, Großmessen im Javits Center (eigene Kategorie `trade_fair`); einheitliches Event-Schema (`event_id, event_name, venue_id, start_ts, end_ts, end_estimated, category, capacity, attendance, source`) als CSV, Zeitzone America/New_York, deduplizieren. Sport: Skript `sources/sports_events.py` ist fertig, muss auf dem Server laufen. Offen: setlist.fm (dafür fehlt in `venues_nyc.csv` die venueId) und die Handtabelle.
+4. **Event-Backfill** 01/2024 bis 12/2025: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte, Großmessen im Javits Center (eigene Kategorie `trade_fair`); einheitliches Event-Schema (`event_id, event_name, venue_id, start_ts, end_ts, end_estimated, category, capacity, attendance, source`) als CSV, Zeitzone America/New_York, deduplizieren. Sport ist fertig (883 Spiele, geprüft). Konzerte: Skript `sources/setlistfm_concerts.py` ist fertig, muss auf dem Server laufen. Offen: Handtabelle und Zusammenführung zu `processed/events.csv`.
 5. Wetter und Kalender (Feiertage, Schulferien) beschaffen.
 
 ## Danach

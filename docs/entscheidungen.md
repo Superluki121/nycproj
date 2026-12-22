@@ -8,6 +8,13 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 
 ## Dezember 2026
 
+### 2026-12-22: Konzerte über setlist.fm, Zeiten angenommen
+- **Entscheidung:** Konzerte 2024 und 2025 kommen aus setlist.fm, eine Zeile je Venue und Abend (Vorgruppen werden mit dem Hauptact zusammengefasst). Skript: `sources/setlistfm_concerts.py`, Ergebnis: `interim/events/setlistfm.csv`.
+- **Venue-IDs:** in `config/setlistfm_venues.csv`, Spalte `use` von Hand geprüft. Eigene Datei, weil eine Venue bei setlist.fm mehrere IDs haben kann (Umbenennungen).
+- **Beginn:** setlist.fm liefert nur das Datum. Angenommen wird der typische Beginn je Venue (Median, getrennt nach Werktag und Wochenende) aus unseren Ticketmaster-Snapshots ab 09/2026. Bei weniger als 5 Konzerten gilt ein fester Wert aus dem Skript.
+- **Ende:** Beginn plus **angenommene** Dauer inklusive Vorgruppen: Arenen 180 Minuten, Stadien 240, Radio City und Kings Theatre 150, übrige Venues 180. Am Peak in den U-Bahn-Daten zu prüfen.
+- **Auftritte bei Spielen:** Liegt am selben Tag ein Spiel in der Venue und wurden höchstens 3 Songs gespielt (z. B. Hymne), zählt der Auftritt nicht als Konzert.
+
 ### 2026-12-22: Baseball und Eishockey im Scope, Sportdaten über MLB und sportsdataverse
 - **Entscheidung:** Baseball (Yankees, Mets, Brooklyn Cyclones) und Eishockey (Rangers) gehören zu den Events. Sportdaten kommen aus der MLB Stats API (Baseball) und den veröffentlichten Spielplänen von sportsdataverse-data auf GitHub (NBA, WNBA, NHL, College-Basketball, College-Football; Ursprung ESPN bzw. NHL). Beide brauchen keinen Key.
 - **Begründung:** Beides sind große Events. Ohne Baseball verlieren Yankee Stadium und Citi Field die meisten Termine, und Rangers-Spiele würden an den MSG-Stationen als normale Tage zählen.
