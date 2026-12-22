@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Daily snapshot of the Ticketmaster Discovery API for the greater NYC area.
 
 The API cannot be paged arbitrarily deep (hard limit at around 1000 hits per
@@ -10,7 +9,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -101,7 +100,7 @@ def fetch_slice(start, end, target, stamp, depth=0):
 
 
 def main():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     target = OUT / f"date={now:%Y-%m-%d}"
     target.mkdir(parents=True, exist_ok=True)
