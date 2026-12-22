@@ -266,20 +266,6 @@ unvollständigen Satz (`T080348Z`, 70 statt 75 Zeitscheiben im Dateinamen).
 **Lösung:** Pro Tag nur einen Snapshot verwenden, für den 22.12.2026 den Timer-Lauf
 `T030141Z`. Hintergrund in `docs/stationen_mapping.md`.
 
-### C11: Verschobene Spiele und Doubleheader in der MLB Stats API
-
-Verschobene Spiele stehen zweimal in der Antwort, mit derselben `gamePk`: am alten Termin
-als "Postponed" und am Nachholtermin. Auch der alte Eintrag trägt `abstractGameState =
-"Final"`. Bei zweiten Spielen eines Doubleheaders ist die geplante Startzeit unbrauchbar:
-Mets am 04.04.2024 laut Plan 12:15 Uhr, tatsächlich 16:21 Uhr.
-
-**Auswirkung:** Events an Tagen, an denen nicht gespielt wurde, und Startzeiten, die um
-Stunden falsch sind.
-
-**Lösung:** Filter auf `codedGameState` (D und C ausschließen). Weicht der erste Wurf ohne
-Regenpause um mehr als 30 Minuten vom Plan ab, gilt der erste Wurf als Beginn. Regenpausen
-während des Spiels werden zur Spieldauer addiert.
-
 ### C10: Fehlende Stunden und Sperrungen in den U-Bahn-Daten
 
 Stunden ohne Einstiege fehlen in den MTA-Rohdaten, es gibt dafür keine Zeile mit 0.
@@ -301,6 +287,36 @@ war also praktisch ohne Betrieb, einzelne Tage ohne jede Zeile sind Tage mit 0.
 0 aufgefüllt. Dokumentierte Sperrungen stehen in `config/station_outages.csv` und
 werden aus Training und Auswertung ausgeschlossen. Prüfung: Anteil vorhandener
 Stunden je Station und Monat (Schwelle 85 %), betroffen waren nur 224, 292, 45 und 297.
+
+### C11: Verschobene Spiele und Doubleheader in der MLB Stats API
+
+Verschobene Spiele stehen zweimal in der Antwort, mit derselben `gamePk`: am alten Termin
+als "Postponed" und am Nachholtermin. Auch der alte Eintrag trägt `abstractGameState =
+"Final"`. Bei zweiten Spielen eines Doubleheaders ist die geplante Startzeit unbrauchbar:
+Mets am 04.04.2024 laut Plan 12:15 Uhr, tatsächlich 16:21 Uhr.
+
+**Auswirkung:** Events an Tagen, an denen nicht gespielt wurde, und Startzeiten, die um
+Stunden falsch sind.
+
+**Lösung:** Filter auf `codedGameState` (D und C ausschließen). Weicht der erste Wurf ohne
+Regenpause um mehr als 30 Minuten vom Plan ab, gilt der erste Wurf als Beginn. Regenpausen
+während des Spiels werden zur Spieldauer addiert.
+
+### C12: MTA ändert historische U-Bahn-Daten nachträglich
+
+Stichprobe Station 604 (161 St-Yankee Stadium), 28.10.2024, 23 Uhr, Datensatz
+`wujg-7c2s`: Unsere Rohdatei enthält 11.547 Einstiege, die MTA liefert am 22.12.2026 nur
+noch 11.451 (minus 0,8 %). Die Zahl der Zeilen ist gleich (10). Geändert haben sich
+"Metrocard - Other" (223 auf 127 Einstiege), die Umstiege bei "OMNY - Full Fare"
+(17 auf 18) und der Stationsname ("(B,D,4)" zu "(4,B,D)"). Auch um 0 Uhr weicht
+die Summe ab (5.463 zu 5.407).
+
+**Auswirkung:** Ein neuer Download liefert andere Zahlen als unsere Auswertung. Die
+Prüfung über die Zeilenzahl (`count(*)`) erkennt solche Änderungen nicht. Wie viele
+Stationen und Stunden betroffen sind, ist nicht untersucht.
+
+**Lösung:** Es gilt der eingefrorene Stand in `raw/`, einzelne Monate werden nicht neu
+geladen. Beim Vergleich mit den aktuellen MTA-Daten sind kleine Abweichungen zu erwarten.
 
 ---
 
