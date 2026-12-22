@@ -4,10 +4,10 @@
 Diese Datei wird bei Änderungen überschrieben. Die Begründungen stehen in `docs/entscheidungen.md`.
 
 ## Aktueller Zuschnitt
-- Nur U-Bahn, stündliche Einstiege je Station(-skomplex), ab 01.01.2024, Stichtag 31.08.2026.
-- Events: Basketball, Football, Konzerte, andere Auftritte in den 15 Venues aus `config/venues_nyc.csv` (alle im Scope, keine Kapazitätsgrenze mehr).
+- Nur U-Bahn, stündliche Einstiege je Station(-skomplex), Analysezeitraum Januar 2024 bis Dezember 2025 (Rohdaten liegen bis 31.08.2026 vor).
+- Events: Basketball, Football, Konzerte, andere Auftritte und Großmessen (Javits Center) in den 15 Venues aus `config/venues_nyc.csv` (alle im Scope, keine Kapazitätsgrenze mehr).
 - Stationen: 25 Stationskomplexe aus `config/venue_stations.csv` (22 an Venues, 3 Kontrollstationen).
-- Modelle kNN, Random Forest, MLP gegen Baselines, mit und ohne Event-Merkmale.
+- Modelle: Baselines, lineare Regression als Referenz, kNN, Random Forest, MLP, jeweils mit und ohne Event-Merkmale. Dazu K-Means und DBSCAN für Stationsprofile. MAE und RMSE in Fahrgästen pro Stunde.
 
 ## Fertig
 - Exposé abgegeben (18.09.2026).
@@ -21,10 +21,10 @@ Diese Datei wird bei Änderungen überschrieben. Die Begründungen stehen in `do
 - Nicht mehr benötigt, aber vorhanden: Busdaten und Bus-Haltestellen in `raw/` (nicht löschen, nicht weiterverarbeiten).
 
 ## Jetzt dran (Reihenfolge)
-1. **Filter-Skript U-Bahn** (`raw` nach `interim`): chunkweise, ab 2024, nur die 25 Stationen aus `config/venue_stations.csv`, `transit_mode == "subway"`, `ridership` pro `station_complex_id` und Stunde summieren. ID als Text lesen. Enddatum klären: `docs/stationen_mapping.md` und README nennen Ende 2025, das Log den 31.08.2026 **(zu bestätigen)**.
+1. **Filter-Skript U-Bahn** (`raw` nach `interim`): chunkweise, Januar 2024 bis Dezember 2025, nur die 25 Stationen aus `config/venue_stations.csv`, `transit_mode == "subway"`, `ridership` pro `station_complex_id` und Stunde summieren. ID als Text lesen.
 2. **Plausibilitätscheck** an bekannten Event-Abenden (Peak nach Spielende sichtbar?).
 3. Governors-Ball-Koordinate prüfen (liegt in der Parkmitte, nächste Station 1212 m).
-4. **Event-Backfill** 01/2024 bis 08/2026: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte; einheitliches Event-Schema (`event_id, venue_id, start_ts, end_ts, kategorie, quelle, kapazitaet, end_geschaetzt`) als CSV, Zeitzone America/New_York, deduplizieren. Dafür fehlen in `venues_nyc.csv` noch setlist.fm-venueId und Team-Codes.
+4. **Event-Backfill** 01/2024 bis 12/2025: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte, Großmessen im Javits Center (eigene Kategorie `messe`); einheitliches Event-Schema (`event_id, venue_id, start_ts, end_ts, kategorie, quelle, kapazitaet, end_geschaetzt`) als CSV, Zeitzone America/New_York, deduplizieren. Dafür fehlen in `venues_nyc.csv` noch setlist.fm-venueId und Team-Codes.
 5. Wetter und Kalender (Feiertage, Schulferien) beschaffen.
 
 ## Danach
@@ -34,7 +34,6 @@ Diese Datei wird bei Änderungen überschrieben. Die Begründungen stehen in `do
 - Rohfassung (M6 bis 13.02.2027), Abgabe und Präsentation (M7). Streamlit-Dashboard am Ende.
 
 ## Aufräumen
-- README aktualisieren: nur U-Bahn, CSV/pandas statt Parquet/DuckDB, keine Zonen, kein Taxi/Bus/Ride-Hailing.
 - `docs/datenprobleme.md` fortschreiben (z. B. Zeitzonen, Reduktion auf U-Bahn).
 - Stichtage je Quelle festhalten, optional Prüfsummen-Manifest über `raw/`.
 

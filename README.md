@@ -24,7 +24,7 @@ Research questions:
 - **Mode:** subway only
 - **Period:** January 2024 to December 2025 (2020 to 2022 excluded due to the pandemic). Data is
   frozen at a fixed cut-off for reproducibility.
-- **Events:** concerts, sports, festivals and other shows at 15 venues: Yankee Stadium, Citi Field,
+- **Events:** concerts, sports, festivals, other shows and large trade fairs at 15 venues: Yankee Stadium, Citi Field,
   Madison Square Garden, Barclays Center, USTA Billie Jean King National Tennis Center (Arthur Ashe
   and Louis Armstrong Stadium, US Open), Forest Hills Stadium, Columbia Lawrence A. Wien Stadium,
   Governors Ball, Global Citizen Festival, Radio City Music Hall, Kings Theatre, Maimonides Park,
@@ -40,9 +40,11 @@ Research questions:
 1. Data preparation and feature engineering: cyclic hour encoding, weekday, weekend, holidays and
    event features (number and size of events near the station, hours until start / since end)
 2. Models: naive baselines (station x weekday x hour average, persistence, same hour last week),
-   k-nearest neighbors and a multi-layer perceptron, each with and without event features
-3. Evaluation: time-based cross-validation (forward chaining), MAE and RMSE, final prediction for
-   a period not seen during training
+   linear regression as an interpretable reference, k-nearest neighbors, random forest and a
+   multi-layer perceptron, each with and without event features. In addition, K-Means and DBSCAN
+   for station profiles
+3. Evaluation: time-based cross-validation (forward chaining), MAE and RMSE in passengers per hour,
+   final prediction for a period not seen during training
 
 ### Data sources
 

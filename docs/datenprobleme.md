@@ -6,6 +6,10 @@ Grundlage für den Methodikteil der Abschlussarbeit.
 **Erhebungszeitraum:** 14.09.2026 – laufend
 **Zuletzt ergänzt:** 22.12.2026
 
+**Hinweis:** Busdaten waren früher geplant und wurden im Dezember 2026 verworfen (nur noch
+U-Bahn, siehe `docs/entscheidungen.md`). Die Bus-Abschnitte A4, C1, C4 und C6 sowie die
+Buszeile in C5 bleiben als Dokumentation stehen.
+
 ---
 
 ## A. Grenzen der Datenquellen
@@ -187,8 +191,8 @@ Formate liefert.
 ### C3 — Zahlen als Zeichenketten
 
 Socrata liefert numerische Felder in JSON durchgängig als Strings
-(`{"count": "51575"}`). Typen müssen beim Schreiben nach Parquet explizit gesetzt
-werden.
+(`{"count": "51575"}`). Typen müssen beim Einlesen mit pandas explizit gesetzt
+werden (`dtype`), da CSV keine Typen speichert.
 
 ### C4 — Hoher Anteil inhaltsleerer Zeilen
 
@@ -200,7 +204,7 @@ entsprechend 83 %.
 
 **Lösung:** Filterung auf `ridership > 0 OR transfers > 0` beim Schritt nach `interim`.
 Die zweite Bedingung ist notwendig, da Umsteiger ohne neue Zahlung erfasst werden und
-für die Auslastung relevant sind.
+für die Nachfrage relevant sind.
 
 ### C5 — Aufteilung einer Zeitreihe auf mehrere Datensätze
 
