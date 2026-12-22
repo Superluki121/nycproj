@@ -3,6 +3,7 @@ data/
 .venv/
 .env
 *.parquet
+notebooks/test.ipynb
 
 # Python-Caches
 __pycache__/
