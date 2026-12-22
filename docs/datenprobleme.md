@@ -4,7 +4,7 @@ Sammlung der bei Beschaffung und Aufbereitung aufgetretenen Probleme.
 Grundlage für den Methodikteil der Abschlussarbeit.
 
 **Erhebungszeitraum:** 14.09.2026 – laufend
-**Zuletzt ergänzt:** 16.10.2026
+**Zuletzt ergänzt:** 22.12.2026
 
 ---
 
@@ -217,6 +217,38 @@ geprüft wurde.
 Die linienbasierten Stundenzahlen beruhen auf Fahrkartendaten, die haltestellenbezogenen
 auf Sensorzählungen in den Fahrzeugen (Automatic Passenger Counters). Die Werte sind
 nicht summierbar und nur begrenzt vergleichbar.
+
+### C7: Stationsnamen ändern sich zwischen den U-Bahn-Datensätzen
+
+38 von 428 Stationskomplexen heißen im Datensatz ab 2025 (`5wq4-mkjj`) anders als in dem
+bis 2024 (`wujg-7c2s`), etwa "23 St" und "23 St-Baruch College". Die
+`station_complex_id` bleibt gleich.
+
+**Auswirkung:** Eine Gruppierung nach ID und Name erzeugt doppelte Stationen.
+
+**Lösung:** Immer über `station_complex_id` verknüpfen (als Text gelesen), nie über den
+Namen. Details in `docs/stationen_mapping.md`.
+
+### C8: Mehrere Koordinaten pro Stationskomplex
+
+Die MTA liefert für denselben Komplex je nach Zeile leicht unterschiedliche Koordinaten,
+z. B. bei Atlantic Av-Barclays Ctr (617) rund 150 m auseinander.
+
+**Auswirkung:** Die Entfernung zur Venue ist nicht eindeutig.
+
+**Lösung:** Mittelwert der Koordinaten je Komplex, für die Radiuszuordnung ausreichend.
+Details in `docs/stationen_mapping.md`.
+
+### C9: Mehrere Ticketmaster-Snapshots am 22.12.2026
+
+Der Ordner `date=2026-12-22` enthält neben dem Timer-Lauf (`T030141Z`) den Testlauf der
+gzip-Umstellung (`T080831Z`). Eine Prüfung der Dateien zeigte zusätzlich einen dritten,
+unvollständigen Satz (`T080348Z`, 70 statt 75 Zeitscheiben im Dateinamen).
+
+**Auswirkung:** Wer den ganzen Ordner einliest, zählt Events mehrfach.
+
+**Lösung:** Pro Tag nur einen Snapshot verwenden, für den 22.12.2026 den Timer-Lauf
+`T030141Z`. Hintergrund in `docs/stationen_mapping.md`.
 
 ---
 

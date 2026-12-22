@@ -24,12 +24,15 @@ Research questions:
 - **Mode:** subway only
 - **Period:** January 2024 to December 2025 (2020 to 2022 excluded due to the pandemic). Data is
   frozen at a fixed cut-off for reproducibility.
-- **Events:** concerts, sports and large festivals at venues with subway access and a capacity of
-  at least 14,000: Yankee Stadium, Citi Field, Madison Square Garden, Barclays Center,
-  USTA Billie Jean King National Tennis Center (Arthur Ashe and Louis Armstrong Stadium, US Open),
-  Forest Hills Stadium, Columbia Lawrence A. Wien Stadium, Governors Ball and Global Citizen Festival
-- **Venue table:** `config/venues_nyc.csv` also lists smaller venues (e.g. Radio City Music Hall,
-  Kings Theatre); they are marked `im_scope = nein` and are not part of the analysis
+- **Events:** concerts, sports, festivals and other shows at 15 venues: Yankee Stadium, Citi Field,
+  Madison Square Garden, Barclays Center, USTA Billie Jean King National Tennis Center (Arthur Ashe
+  and Louis Armstrong Stadium, US Open), Forest Hills Stadium, Columbia Lawrence A. Wien Stadium,
+  Governors Ball, Global Citizen Festival, Radio City Music Hall, Kings Theatre, Maimonides Park,
+  Coney Island Amphitheater and Javits Center
+- **Venue table:** `config/venues_nyc.csv` lists all 15 venues with capacity and coordinates; all are
+  in scope (`im_scope = ja`), there is no minimum capacity
+- **Stations:** 25 station complexes in `config/venue_stations.csv` (22 near venues, 3 control
+  stations), see `docs/stationen_mapping.md`
 - **Excluded:** street fairs and small events, construction work, weather events
 
 ### Approach
@@ -56,8 +59,9 @@ Research questions:
 ### Status
 
 Early stage: subway raw data downloaded, one working event source (Ticketmaster), venue table
-(`config/venues_nyc.csv`) with capacities and coordinates in place. Next: mapping subway station
-complexes to venues by distance (`config/venue_stations.csv`). No tests yet.
+(`config/venues_nyc.csv`) with capacities and coordinates in place, subway station complexes mapped
+to venues (`config/venue_stations.csv`, 500 m radius plus manual assignments). Next: script that
+filters the raw subway data to these stations and aggregates it per station and hour. No tests yet.
 
 ## Setup
 
@@ -136,7 +140,7 @@ uv run python src/nycproj/sources/ticketmaster_snapshot.py
 ```
 
 Fetches a daily snapshot of events within a 20-mile radius of Greenpoint (covers all five
-boroughs) and writes the JSON pages to `raw/ticketmaster/date=YYYY-MM-DD/`. Filtering by venue
+boroughs) and writes the pages as gzipped JSON (`.json.gz`) to `raw/ticketmaster/date=YYYY-MM-DD/`. Filtering by venue
 happens downstream via `config/venues_nyc.csv`, not at fetch time.
 
 ## Development

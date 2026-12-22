@@ -8,6 +8,24 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 
 ## Dezember 2026
 
+### 2026-12-22: Stationen den Venues zugeordnet (Radius 500 m)
+- **Entscheidung:** Einer Venue werden alle U-Bahn-Stationskomplexe im Radius von **500 m** zugeordnet. Vier Venues ohne Station im Radius (Arthur Ashe, Kings Theatre, Coney Island Amphitheater, Governors Ball) bekommen **von Hand** die nächstgelegene Station. Dazu kommen **3 Kontrollstationen** ohne Venue in der Nähe (610 Grand Central-42 St, 620 Borough Hall/Court St, 616 Jackson Hts-Roosevelt Av). Ergebnis: 25 Stationen in `config/venue_stations.csv`.
+- **Begründung:** Bei 800 m kamen große Umsteigeknoten ohne direkten Bezug zur Venue dazu, in deren Grundverkehr ein Event kaum messbar ist. Kontrollstationen zeigen, ob ein Peak vom Event kommt oder stadtweit auftritt.
+- **Fällt weg:** Radius bis 800 m.
+- **Details:** `docs/stationen_mapping.md`.
+
+### 2026-12-22: Alle 15 Venues im Scope
+- **Entscheidung:** Alle 15 Venues in `config/venues_nyc.csv` haben `im_scope = ja`, auch die kleineren (Radio City, Kings Theatre, Maimonides Park, Coney Island Amphitheater, Javits).
+- **Begründung:** Bewusste Entscheidung des Teams, auch kleinere Venues mitzunehmen.
+- **Fällt weg:** Kapazitätsgrenze von ca. 14.000 Plätzen; Avant Gardner / Pacha NY (klein, 2025 geschlossen, schwer an Eventdaten zu kommen).
+- **Offen:** MetLife Stadium und UBS Arena stehen nicht in der Venue-Tabelle, gehören laut Eintrag vom Oktober/November aber dazu **(zu bestätigen)**.
+- **Ersetzt:** die Kapazitätsgrenze in "Event-Umfang" (Dezember 2026).
+
+### 2026-12-22: Ticketmaster-Snapshots als `.json.gz`
+- **Entscheidung:** `ticketmaster_snapshot.py` schreibt direkt gzip-komprimiertes JSON, die bisherigen Snapshots wurden ebenfalls komprimiert.
+- **Begründung:** Speicherplatz (27 GB auf 2,5 GB). Der Inhalt bleibt unverändert.
+- **Fällt weg:** unkomprimierte `.json`-Dateien. Hinweise zum Lesen in `docs/stationen_mapping.md`.
+
 ### 2026-12: Nur noch U-Bahn, keine Taxi-Zonen mehr
 - **Entscheidung:** Betrachtet wird ausschließlich die U-Bahn (Einstiege je Station bzw. Stationskomplex und Stunde). Bus und Ride-Hailing (Uber/Lyft) fallen weg, ebenso die TLC-Taxi-Zonen als Analyseeinheit.
 - **Begründung:** Aufwand begrenzen. Die Zonen waren nur nötig, um mehrere Verkehrsmittel vergleichbar zu machen. Mit nur einem Modus kann die U-Bahn auf ihrer genaueren Stationsebene bleiben.
@@ -15,12 +33,12 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 - **Offen / Folgefragen:** Analyseeinheit genau festlegen (`station_complex_id` × Stunde?) **(zu bestätigen)**. Teilfrage TF4 (Clustering) auf Stationsprofile statt Zonenprofile umstellen oder streichen **(zu bestätigen)**. Bereits geladene Busdaten bleiben unverändert in `raw/` liegen, werden aber nicht weiterverarbeitet.
 - **Ersetzt:** "Drei Modi: U-Bahn, Bus, Ride-Hailing" und "Zonenebene statt Stationsebene" (beide Oktober 2026).
 
-### 2026-12: Event-Umfang
+### 2026-12: Event-Umfang (Kapazitätsgrenze ersetzt durch 2026-12-22)
 - **Entscheidung:** Events sind Basketball, Football, Konzerte und andere Auftritte (z. B. Shows) in großen Venues, bis hinunter zu Venues mit **ca. 14.000 Plätzen**.
 - **Begründung:** Nur große Veranstaltungen erzeugen messbare Nachfragespitzen an einzelnen Stationen.
 - **Offen:** Sind Baseball (Yankee Stadium, Citi Field) und Eishockey (Rangers, Islanders) weiterhin drin? Bisher waren sie geplant, in der Dezember-Entscheidung aber nicht genannt **(zu bestätigen)**. Konkrete Venue-Liste mit Kapazitätsgrenze festlegen.
 
-### 2026-12: Nächster Schritt
+### 2026-12: Nächster Schritt (erledigt am 2026-12-22)
 - Datenvorbereitung und Zuordnung der U-Bahn-Stationen zu den Event-Locations (Venue-Tabelle, Stationen im Radius).
 
 ---

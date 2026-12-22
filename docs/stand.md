@@ -1,27 +1,30 @@
 # Arbeitsstand nycproj
 
-**Stand:** 17.12.2026
+**Stand:** 22.12.2026
 Diese Datei wird bei Änderungen überschrieben. Die Begründungen stehen in `docs/entscheidungen.md`.
 
 ## Aktueller Zuschnitt
 - Nur U-Bahn, stündliche Einstiege je Station(-skomplex), ab 01.01.2024, Stichtag 31.08.2026.
-- Events: Basketball, Football, Konzerte, andere Auftritte in Venues ab ca. 14.000 Plätzen.
+- Events: Basketball, Football, Konzerte, andere Auftritte in den 15 Venues aus `config/venues_nyc.csv` (alle im Scope, keine Kapazitätsgrenze mehr).
+- Stationen: 25 Stationskomplexe aus `config/venue_stations.csv` (22 an Venues, 3 Kontrollstationen).
 - Modelle kNN, Random Forest, MLP gegen Baselines, mit und ohne Event-Merkmale.
 
 ## Fertig
 - Exposé abgegeben (18.09.2026).
 - Server-Setup komplett (Accounts, Gruppe `nycproj`, ACLs, fail2ban, `nycbot`, `.env`, uv, Repo-Struktur).
-- MTA Subway Hourly 2020 bis 2024 (`wujg-7c2s`, 120.855.567 Zeilen, verifiziert) und ab 2025 (`5wq4-mkjj`, bis 31.08.2026) in `raw/mta_subway_hourly/`.
-- Ticketmaster-Snapshot läuft täglich seit 14.09.2026 in `raw/ticketmaster/`.
+- MTA Subway Hourly 2020 bis 2024 (`wujg-7c2s`, 120.855.567 Zeilen, verifiziert) und ab 2025 (`5wq4-mkjj`, bis 31.08.2026) in `raw/mta_subway_hourly/monthly/` (2020 bis 2023 als `.csv.gz`).
+- Ticketmaster-Snapshot läuft täglich seit 14.09.2026 in `raw/ticketmaster/`, seit 22.12.2026 komprimiert als `.json.gz` (ältere Tage nachträglich gepackt).
+- Venue-Tabelle `config/venues_nyc.csv` (15 Venues mit Kapazität, Borough, Koordinaten).
+- Stationszuordnung `config/venue_stations.csv` (Radius 500 m, 4 manuelle Zuordnungen, 3 Kontrollstationen), siehe `docs/stationen_mapping.md`.
 - setlist.fm-Zugang validiert.
 - Methodik-Dokument, Modellplan, `docs/datenprobleme.md` (Inhalt vorhanden, ins Repo pushen falls noch nicht geschehen).
 - Nicht mehr benötigt, aber vorhanden: Busdaten und Bus-Haltestellen in `raw/` (nicht löschen, nicht weiterverarbeiten).
 
 ## Jetzt dran (Reihenfolge)
-1. **Venue-Tabelle `config/venues_nyc.csv`**: Venues ab ca. 14.000 Plätzen festlegen; je Venue Koordinaten, Kapazität, Borough, setlist.fm-venueId, Team-Codes.
-2. **Stationen zuordnen**: U-Bahn-Stationskomplexe im Radius ca. 500 bis 800 m je Venue berechnen (Haversine, Koordinaten aus den MTA-Daten), dazu einige Kontrollstationen ohne Venue. Ergebnis als CSV in `config/` oder `processed/`.
-3. **U-Bahn filtern** (`raw` nach `interim`): chunkweise, ab 2024, nur ausgewählte Stationen, nur Spalten Zeitstempel, `station_complex_id`, Einstiege (über Zahlungsart summiert). Lieber eine Station zu viel als zu wenig.
-4. **Event-Backfill** 01/2024 bis 08/2026: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte; einheitliches Event-Schema (`event_id, venue_id, start_ts, end_ts, kategorie, quelle, kapazitaet, end_geschaetzt`) als CSV, Zeitzone America/New_York, deduplizieren.
+1. **Filter-Skript U-Bahn** (`raw` nach `interim`): chunkweise, ab 2024, nur die 25 Stationen aus `config/venue_stations.csv`, `transit_mode == "subway"`, `ridership` pro `station_complex_id` und Stunde summieren. ID als Text lesen. Enddatum klären: `docs/stationen_mapping.md` und README nennen Ende 2025, das Log den 31.08.2026 **(zu bestätigen)**.
+2. **Plausibilitätscheck** an bekannten Event-Abenden (Peak nach Spielende sichtbar?).
+3. Governors-Ball-Koordinate prüfen (liegt in der Parkmitte, nächste Station 1212 m).
+4. **Event-Backfill** 01/2024 bis 08/2026: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte; einheitliches Event-Schema (`event_id, venue_id, start_ts, end_ts, kategorie, quelle, kapazitaet, end_geschaetzt`) als CSV, Zeitzone America/New_York, deduplizieren. Dafür fehlen in `venues_nyc.csv` noch setlist.fm-venueId und Team-Codes.
 5. Wetter und Kalender (Feiertage, Schulferien) beschaffen.
 
 ## Danach
