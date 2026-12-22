@@ -53,9 +53,9 @@ Research questions:
 | data.ny.gov (Socrata) | MTA Subway Hourly Ridership (`wujg-7c2s`, `5wq4-mkjj`) | downloaded |
 | Ticketmaster Discovery API | Daily snapshots of current and upcoming events | working (daily since 2026-09-14) |
 | Setlist.fm API | Historical concerts | access validated, backfill planned |
-| MLB Stats API | Baseball games | planned |
-| ESPN API | Basketball, hockey, soccer and college sports | planned |
-| Manual table | Events without an API (US Open, festivals) | planned |
+| MLB Stats API | Baseball games (Yankees, Mets, Brooklyn Cyclones) | script ready, backfill pending |
+| sportsdataverse-data (GitHub) | Basketball, hockey, college basketball and football | script ready, backfill pending |
+| Manual table | Everything else (US Open, festivals, soccer, UFC, boxing, trade fairs) | planned |
 | OpenStreetMap / Wikidata | Venue coordinates | done (`config/venues_nyc.csv`) |
 
 ### Status
@@ -144,6 +144,14 @@ uv run python src/nycproj/sources/ticketmaster_snapshot.py
 Fetches a daily snapshot of events within a 20-mile radius of Greenpoint (covers all five
 boroughs) and writes the pages as gzipped JSON (`.json.gz`) to `raw/ticketmaster/date=YYYY-MM-DD/`. Filtering by venue
 happens downstream via `config/venues_nyc.csv`, not at fetch time.
+
+```bash
+uv run python -m nycproj.sources.sports_events
+```
+
+Fetches all games at our venues from January 2024 to December 2025 (MLB Stats API and
+sportsdataverse-data, no key needed). Raw data goes to `raw/mlb/` and `raw/sportsdataverse/`, the
+event tables to `interim/events/mlb.csv` and `interim/events/sportsdataverse.csv`. An aborted run can simply be restarted.
 
 ## Development
 

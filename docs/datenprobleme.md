@@ -141,6 +141,18 @@ einem Jahr automatisch deaktiviert.
 **Lösung:** Backfill einmalig und kontrolliert über den Dienstnutzer; Entwicklung
 gegen die zwischengespeicherten Rohantworten statt gegen die API.
 
+### B8: ESPN API sperrt den Server
+
+`site.api.espn.com` beantwortet alle Abrufe von unserem Server mit `403 Forbidden`
+(22.12.2026). Dieselben Adressen antworten von anderen Rechnern aus normal, die Sperre
+hängt also vermutlich an der Server-IP. Die API ist inoffiziell, ein Anspruch auf Zugang besteht nicht.
+
+**Auswirkung:** Kein direkter Abruf von NBA, WNBA, NHL, College-Sport, Fußball und UFC.
+
+**Lösung:** Fertige Spielpläne aus `sportsdataverse-data` (GitHub, CSV je Liga und Saison)
+statt eigener Abrufe. Nicht enthalten sind Fußball, UFC, Columbia Football und
+Vorbereitungsspiele, sie kommen in die Handtabelle.
+
 ---
 ## C. Datenqualität und Formate
 
@@ -253,6 +265,20 @@ unvollständigen Satz (`T080348Z`, 70 statt 75 Zeitscheiben im Dateinamen).
 
 **Lösung:** Pro Tag nur einen Snapshot verwenden, für den 22.12.2026 den Timer-Lauf
 `T030141Z`. Hintergrund in `docs/stationen_mapping.md`.
+
+### C11: Verschobene Spiele und Doubleheader in der MLB Stats API
+
+Verschobene Spiele stehen zweimal in der Antwort, mit derselben `gamePk`: am alten Termin
+als "Postponed" und am Nachholtermin. Auch der alte Eintrag trägt `abstractGameState =
+"Final"`. Bei zweiten Spielen eines Doubleheaders ist die geplante Startzeit unbrauchbar:
+Mets am 04.04.2024 laut Plan 12:15 Uhr, tatsächlich 16:21 Uhr.
+
+**Auswirkung:** Events an Tagen, an denen nicht gespielt wurde, und Startzeiten, die um
+Stunden falsch sind.
+
+**Lösung:** Filter auf `codedGameState` (D und C ausschließen). Weicht der erste Wurf ohne
+Regenpause um mehr als 30 Minuten vom Plan ab, gilt der erste Wurf als Beginn. Regenpausen
+während des Spiels werden zur Spieldauer addiert.
 
 ### C10: Fehlende Stunden und Sperrungen in den U-Bahn-Daten
 

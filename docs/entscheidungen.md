@@ -8,6 +8,17 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 
 ## Dezember 2026
 
+### 2026-12-22: Baseball und Eishockey im Scope, Sportdaten über MLB und sportsdataverse
+- **Entscheidung:** Baseball (Yankees, Mets, Brooklyn Cyclones) und Eishockey (Rangers) gehören zu den Events. Sportdaten kommen aus der MLB Stats API (Baseball) und den veröffentlichten Spielplänen von sportsdataverse-data auf GitHub (NBA, WNBA, NHL, College-Basketball, College-Football; Ursprung ESPN bzw. NHL). Beide brauchen keinen Key.
+- **Begründung:** Beides sind große Events. Ohne Baseball verlieren Yankee Stadium und Citi Field die meisten Termine, und Rangers-Spiele würden an den MSG-Stationen als normale Tage zählen.
+- **Warum nicht die ESPN API:** Sie antwortet unserem Server mit 403 (siehe `docs/datenprobleme.md`, B8). Die Sperre wird nicht umgangen.
+- **Von Hand nachzutragen:** NYCFC und andere Fußballspiele, UFC, Boxen, WWE, Columbia Football, Vorbereitungsspiele von NBA und NHL.
+- **Ablage:** Rohdaten in `raw/mlb/` und `raw/sportsdataverse/`, daraus `interim/events/mlb.csv` und `interim/events/sportsdataverse.csv`. Weitere Quellen folgen als eigene CSV mit denselben Spalten, zusammengeführt wird in `processed/events.csv`.
+- **Event-Schema ergänzt:** `event_id, event_name, venue_id, start_ts, end_ts, end_estimated, category, capacity, attendance, source`. Neu sind `event_name` (zum Prüfen) und `attendance` (nur zur Kontrolle, **nie als Merkmal**, weil vorher nicht bekannt).
+- **Auswahl nach Venue, nicht nach Team:** So sind auch Spiele auf neutralem Platz dabei (z. B. Big East Tournament im MSG), Auswärtsspiele nicht.
+- **Endzeiten:** Baseball aus der echten Spieldauer. sportsdataverse liefert keine, daher **angenommene** Dauer in Minuten ab Beginn: NBA 140, WNBA 130, College-Basketball 125 (Männer) und 120 (Frauen), NHL 155, College-Football 205. Am Peak in den U-Bahn-Daten zu prüfen.
+- **Klärt:** die offene Frage zu Baseball und Eishockey in "Event-Umfang". Islanders fallen weg (UBS Arena nicht im Scope).
+
 ### 2026-12-22: Code durchgehend auf Englisch
 - **Entscheidung:** Code ist ab jetzt englisch: Variablen, Funktionen, Klassen, Konstanten, Kommentare, Docstrings, CLI-Optionen, Log- und print-Ausgaben sowie Spaltennamen und feste Werte in von uns erzeugten Dateien. `docs/*.md` bleiben deutsch, Markdown-Zellen in Notebooks dürfen deutsch bleiben.
 - **Begründung:** Einheitliche Sprache im Code. Gemischte Bezeichner erschweren das Lesen und führen zu Tippfehlern bei Spaltennamen.
@@ -65,7 +76,7 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 ### 2026-12: Event-Umfang (Kapazitätsgrenze ersetzt durch 2026-12-22)
 - **Entscheidung:** Events sind Basketball, Football, Konzerte und andere Auftritte (z. B. Shows) in großen Venues, bis hinunter zu Venues mit **ca. 14.000 Plätzen**.
 - **Begründung:** Nur große Veranstaltungen erzeugen messbare Nachfragespitzen an einzelnen Stationen.
-- **Offen:** Sind Baseball (Yankee Stadium, Citi Field) und Eishockey (Rangers, Islanders) weiterhin drin? Bisher waren sie geplant, in der Dezember-Entscheidung aber nicht genannt **(zu bestätigen)**. Konkrete Venue-Liste mit Kapazitätsgrenze festlegen.
+- **Offen (geklärt 2026-12-22, beide im Scope):** Sind Baseball (Yankee Stadium, Citi Field) und Eishockey (Rangers, Islanders) weiterhin drin? Bisher waren sie geplant, in der Dezember-Entscheidung aber nicht genannt **(zu bestätigen)**. Konkrete Venue-Liste mit Kapazitätsgrenze festlegen.
 
 ### 2026-12: Nächster Schritt (erledigt am 2026-12-22)
 - Datenvorbereitung und Zuordnung der U-Bahn-Stationen zu den Event-Locations (Venue-Tabelle, Stationen im Radius).
