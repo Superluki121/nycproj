@@ -254,6 +254,28 @@ unvollständigen Satz (`T080348Z`, 70 statt 75 Zeitscheiben im Dateinamen).
 **Lösung:** Pro Tag nur einen Snapshot verwenden, für den 22.12.2026 den Timer-Lauf
 `T030141Z`. Hintergrund in `docs/stationen_mapping.md`.
 
+### C10: Fehlende Stunden und Sperrungen in den U-Bahn-Daten
+
+Stunden ohne Einstiege fehlen in den MTA-Rohdaten, es gibt dafür keine Zeile mit 0.
+Kleine Stationen haben deshalb deutlich weniger Zeilen, z. B. 224 (57 St) von Januar
+bis März 2024 nur 60 bis 66 % der Stunden. Die Lücken liegen vor allem nachts und
+verteilen sich über den ganzen Monat.
+
+Davon zu unterscheiden sind Sperrungen: Station 292 (Fulton St, G) war vom
+11.08.2024, 20:30 bis 03.09.2024, 5:00 ohne Zugverkehr (Signalarbeiten auf der
+G-Linie, Phase 3 zwischen Bedford-Nostrand Avs und Church Av, Quelle: MTA). Im
+August 2024 liegen für die Station nur 46 % der Stunden vor. Die Tageswerte 
+fallen ab dem 12.08.2024 von rund 1.700 auf 0 bis 18 Einstiege; die Station 
+war also praktisch ohne Betrieb, einzelne Tage ohne jede Zeile sind Tage mit 0.
+
+**Auswirkung:** Würde man alle Lücken mit 0 füllen, lernt das Modell bei Sperrungen
+"keine Nachfrage", obwohl nur kein Betrieb war.
+
+**Lösung:** Einzelne fehlende Stunden werden beim Aufbau des Analysedatensatzes mit
+0 aufgefüllt. Dokumentierte Sperrungen stehen in `config/station_outages.csv` und
+werden aus Training und Auswertung ausgeschlossen. Prüfung: Anteil vorhandener
+Stunden je Station und Monat (Schwelle 85 %), betroffen waren nur 224, 292, 45 und 297.
+
 ---
 
 ## D. Betrieb und Infrastruktur
