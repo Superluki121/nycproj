@@ -5,6 +5,7 @@ Die API laesst sich nicht beliebig tief durchblaettern (harte Grenze bei rund
 1000 Treffern pro Abfrage). Deshalb wird der Zeitraum in Wochenscheiben
 zerlegt; zu volle Scheiben halbieren sich selbst.
 """
+import gzip
 import json
 import os
 import sys
@@ -89,9 +90,11 @@ def scheibe(start, end, target, stamp, tiefe=0):
         # erst .tmp, dann umbenennen: ein Abbruch hinterlaesst keine
         # halbe Datei, und das Umbenennen bleibt im selben Verzeichnis,
         # damit die Default-ACL greift
-        tmp = target / f"slice-{label}_page-{p:03d}-{stamp}.json.tmp"
-        tmp.write_text(json.dumps(data), encoding="utf-8")
-        tmp.rename(target / f"slice-{label}_page-{p:03d}-{stamp}.json")
+        name = f"slice-{label}_page-{p:03d}-{stamp}.json.gz"
+        tmp = target / f"{name}.tmp"
+        with gzip.open(tmp, "wt", encoding="utf-8") as f:
+            json.dump(data, f)
+        tmp.rename(target / name)
         geholt += len(data.get("_embedded", {}).get("events", []))
 
     return geholt
