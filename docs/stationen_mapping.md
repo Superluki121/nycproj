@@ -22,10 +22,10 @@ Die Analyse arbeitet auf Ebene einzelner U-Bahn-Stationskomplexe. Damit ein Even
 | Entscheidung | Begründung |
 |---|---|
 | **Radius 500 m** | Bei 800 m kamen große Umsteigeknoten ohne direkten Bezug zur Venue dazu (bei MSG z. B. Times Sq-42 St mit 765 m). Deren Grundverkehr ist so hoch, dass ein Event dort kaum messbar ist. |
-| **Manuelle Zuordnung für 4 Venues** | Ohne Station im Radius: Arthur Ashe (448, 540 m), Kings Theatre (45, 623 m), Coney Island Amphitheater (58, 758 m), Governors Ball (448, 1212 m). Jeweils die nächstgelegene Station, in der Spalte `zuordnung` als `manuell` markiert. |
+| **Manuelle Zuordnung für 4 Venues** | Ohne Station im Radius: Arthur Ashe (448, 540 m), Kings Theatre (45, 623 m), Coney Island Amphitheater (58, 758 m), Governors Ball (448, 1212 m). Jeweils die nächstgelegene Station, in der Spalte `assignment` als `manual` markiert. |
 | **3 Kontrollstationen** | 610 Grand Central-42 St (Manhattan), 620 Borough Hall/Court St (Brooklyn), 616 Jackson Hts-Roosevelt Av (Queens). Große Knoten ohne Venue in der Nähe. Dienen als Vergleich, um zu zeigen, dass ein Peak vom Event kommt und nicht stadtweit auftritt. |
-| **Alle 15 Venues `im_scope = ja`** | Bewusste Entscheidung des Teams, auch kleinere Venues (Radio City, Kings Theatre, Maimonides Park, Coney Island Amphitheater, Javits) mitzunehmen. Avant Gardner / Pacha NY wurde gestrichen (klein, 2025 geschlossen, schwer an Eventdaten zu kommen). |
-| **Javits Center bleibt im Scope** | Entscheidung des Teams vom 22.12.2026. Bewusste Ausnahme von der Eingrenzung im Exposé ("lediglich Konzerte und Sportereignisse"), weil Großmessen wie die New York Comic Con ähnlich große Besucherströme erzeugen. Im Event-Schema als eigene Kategorie `messe` führen, damit der Effekt getrennt auswertbar bleibt. |
+| **Alle 15 Venues `in_scope = yes`** | Bewusste Entscheidung des Teams, auch kleinere Venues (Radio City, Kings Theatre, Maimonides Park, Coney Island Amphitheater, Javits) mitzunehmen. Avant Gardner / Pacha NY wurde gestrichen (klein, 2025 geschlossen, schwer an Eventdaten zu kommen). |
+| **Javits Center bleibt im Scope** | Entscheidung des Teams vom 22.12.2026. Bewusste Ausnahme von der Eingrenzung im Exposé ("lediglich Konzerte und Sportereignisse"), weil Großmessen wie die New York Comic Con ähnlich große Besucherströme erzeugen. Im Event-Schema als eigene Kategorie `trade_fair` führen, damit der Effekt getrennt auswertbar bleibt. |
 | **MetLife Stadium und UBS Arena nicht enthalten** | Beide sind nicht per U-Bahn erreichbar (MetLife über NJ Transit ab Penn Station, UBS Arena über LIRR). Seit der Entscheidung, nur die U-Bahn zu betrachten, fallen sie aus dem Scope. |
 | **`station_complex_id` als Text** | pandas liest die Spalte als `string`. Alle Vergleiche und späteren `read_csv`-Aufrufe müssen die ID ebenfalls als Text behandeln (`dtype={"station_complex_id": "string"}`), sonst passen `"164"` und `164` nicht zusammen. |
 | **Eine Koordinate pro Komplex (Mittelwert)** | Die MTA liefert je nach Zeile leicht unterschiedliche Koordinaten für denselben Komplex. Für die Entfernungsrechnung reicht der Mittelwert. |
@@ -41,17 +41,17 @@ Die Analyse arbeitet auf Ebene einzelner U-Bahn-Stationskomplexe. Damit ein Even
 | yankee_stadium | 604 | Radius |
 | citi_field | 448 | Radius |
 | louis_armstrong | 448 | Radius |
-| arthur_ashe | 448 | manuell |
-| governors_ball | 448 | manuell |
+| arthur_ashe | 448 | manual |
+| governors_ball | 448 | manual |
 | forest_hills | 261 | Radius |
 | columbia_wien | 297 | Radius |
 | global_citizen | 159 | Radius |
 | javits | 471 | Radius |
 | maimonides_park | 58 | Radius |
-| coney_island_amph | 58 | manuell |
-| kings_theatre | 45 | manuell |
+| coney_island_amph | 58 | manual |
+| kings_theatre | 45 | manual |
 | radio_city | 225, 276, 277, 10, 316, 224 | Radius |
-| kontrolle | 610, 620, 616 | Kontrolle |
+| control | 610, 620, 616 | control |
 
 **Geteilte Stationen:** 448 (Mets-Willets Point) gehört zu vier Venues in Flushing Meadows, 58 (Coney Island-Stillwell Av) zu zwei. Beim Filtern der Rohdaten egal, bei den Event-Merkmalen müssen Events dieser Venues auf die gemeinsame Station zusammengelegt werden. Arthur Ashe und Louis Armstrong laufen ohnehin gleichzeitig (US Open).
 

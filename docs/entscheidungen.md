@@ -8,10 +8,29 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 
 ## Dezember 2026
 
+### 2026-12-22: Code durchgehend auf Englisch
+- **Entscheidung:** Code ist ab jetzt englisch: Variablen, Funktionen, Klassen, Konstanten, Kommentare, Docstrings, CLI-Optionen, Log- und print-Ausgaben sowie Spaltennamen und feste Werte in von uns erzeugten Dateien. `docs/*.md` bleiben deutsch, Markdown-Zellen in Notebooks dürfen deutsch bleiben.
+- **Begründung:** Einheitliche Sprache im Code. Gemischte Bezeichner erschweren das Lesen und führen zu Tippfehlern bei Spaltennamen.
+- **Was sich ändert:** Bestehender Code wurde ohne Änderung des Verhaltens umgestellt. Auch die Notiztexte in `venues_nyc.csv` sind jetzt englisch. In `venue_stations.csv` stehen die Kontrollstationen wegen der Sortierung nach `venue_id` an anderer Stelle, die Zeilen sind sonst gleich.
+- **Bleibt gleich:** Ticketmaster-Dateinamen, Modulpfad `nycproj.sources.ticketmaster_snapshot`, Umgebungsvariablen und die Ausgabespalten von `subway_station_hour.py`.
+
+| Ort | alt | neu |
+|---|---|---|
+| `config/venues_nyc.csv` | `kapazitaet` | `capacity` |
+| `config/venues_nyc.csv` | `im_scope` (`ja` / `nein`) | `in_scope` (`yes` / `no`) |
+| `config/venues_nyc.csv` | `notiz` | `note` |
+| `config/venue_stations.csv` | `distanz_m` | `distance_m` |
+| `config/venue_stations.csv` | `zuordnung` (`radius` / `manuell` / `kontrolle`) | `assignment` (`radius` / `manual` / `control`) |
+| `config/venue_stations.csv` | `venue_id` = `kontrolle` | `venue_id` = `control` |
+| Event-Schema (geplant) | `kategorie`, `quelle`, `kapazitaet`, `end_geschaetzt` | `category`, `source`, `capacity`, `end_estimated` |
+| Event-Schema (geplant) | Wert `messe` | Wert `trade_fair` |
+| `subway_station_hour.py` | `--von`, `--bis`, `--neu` | `--start`, `--end`, `--overwrite` |
+| `subway_station_hour.py` | `_protokoll.csv` | `_log.csv` |
+
 ### 2026-12-22: Abweichungen vom Exposé
 - **Entscheidung:** Grundlage bleibt das final beschlossene Exposé. Alle Abweichungen und Präzisierungen stehen in der Tabelle "Abgleich mit dem Exposé" in `docs/stationen_mapping.md`. Hier festgehalten:
   - **Modellwahl:** vier Modelle, nämlich lineare Regression (interpretierbare Referenz), kNN, Random Forest und MLP. Verglichen wird mit den Baselines (Mittelwert je Station × Wochentag × Stunde, Persistenz, gleiche Stunde Vorwoche), jeweils mit und ohne Event-Merkmale. Dazu K-Means und DBSCAN für Stationsprofile.
-  - **Javits Center:** bewusste Ausnahme von der Eingrenzung auf Konzerte und Sportereignisse. Messen werden als eigene Kategorie `messe` geführt.
+  - **Javits Center:** bewusste Ausnahme von der Eingrenzung auf Konzerte und Sportereignisse. Messen werden als eigene Kategorie `trade_fair` geführt.
   - **Analysezeitraum:** Januar 2024 bis Dezember 2025. Der 31.08.2026 ist nur der Stand der Rohdaten.
   - **Fehlermaße:** MAE und RMSE in Fahrgästen pro Stunde, nicht in Minuten.
 - **Begründung:** Das Exposé nennt in Abschnitt 5.2 und Arbeitsschritt D unterschiedliche Modelle, das wird vereinheitlicht. Großmessen wie die New York Comic Con erzeugen ähnlich große Besucherströme wie Konzerte und Sport.
@@ -25,7 +44,7 @@ Einträge mit **(zu bestätigen)** sind übernommene Annahmen, die das Team noch
 - **Details:** `docs/stationen_mapping.md`.
 
 ### 2026-12-22: Alle 15 Venues im Scope
-- **Entscheidung:** Alle 15 Venues in `config/venues_nyc.csv` haben `im_scope = ja`, auch die kleineren (Radio City, Kings Theatre, Maimonides Park, Coney Island Amphitheater, Javits).
+- **Entscheidung:** Alle 15 Venues in `config/venues_nyc.csv` haben `in_scope = yes` (damals `im_scope = ja`), auch die kleineren (Radio City, Kings Theatre, Maimonides Park, Coney Island Amphitheater, Javits).
 - **Begründung:** Bewusste Entscheidung des Teams, auch kleinere Venues mitzunehmen.
 - **Fällt weg:** Kapazitätsgrenze von ca. 14.000 Plätzen; Avant Gardner / Pacha NY (klein, 2025 geschlossen, schwer an Eventdaten zu kommen).
 - **Geklärt (2026-12-22):** MetLife Stadium und UBS Arena sind nicht im Scope, da nicht per U-Bahn erreichbar.

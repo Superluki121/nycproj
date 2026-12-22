@@ -26,6 +26,7 @@ Gemessen wird **Nachfrage**, nicht Auslastung (keine Kapazitätsdaten). Kein Pro
 ## Technische Regeln
 
 - Python-Umgebung mit **uv** (`pyproject.toml`, `uv.lock`). Pakete mit `uv add`, nicht mit pip ins System.
+- **Code auf Englisch:** Variablen, Funktionen, Klassen, Konstanten, Kommentare, Docstrings, CLI-Optionen, Log- und print-Ausgaben sowie Spaltennamen und feste Werte in von uns erzeugten Dateien. Deutsch bleiben `docs/*.md`; Markdown-Zellen in Notebooks dürfen Deutsch sein.
 - Datenformat **CSV + pandas**, auch für Joins. **Kein Parquet als Arbeitsformat, kein DuckDB.** (Falls etwas im README noch anders steht: veraltet.)
 - Rohdaten in `raw/` werden **nie verändert**. Ergebnisse gehen nach `interim/` bzw. `processed/`.
 - Große Dateien (U-Bahn ca. 120 Mio. Zeilen, ca. 18 GB) passen nicht in den RAM: **chunkweise lesen** (`chunksize`, `usecols`, `dtype`), sofort filtern und aggregieren.

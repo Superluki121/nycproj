@@ -24,7 +24,7 @@ Diese Datei wird bei Änderungen überschrieben. Die Begründungen stehen in `do
 1. **Filter-Skript U-Bahn** (`raw` nach `interim`): chunkweise, Januar 2024 bis Dezember 2025, nur die 25 Stationen aus `config/venue_stations.csv`, `transit_mode == "subway"`, `ridership` pro `station_complex_id` und Stunde summieren. ID als Text lesen.
 2. **Plausibilitätscheck** an bekannten Event-Abenden (Peak nach Spielende sichtbar?).
 3. Governors-Ball-Koordinate prüfen (liegt in der Parkmitte, nächste Station 1212 m).
-4. **Event-Backfill** 01/2024 bis 12/2025: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte, Großmessen im Javits Center (eigene Kategorie `messe`); einheitliches Event-Schema (`event_id, venue_id, start_ts, end_ts, kategorie, quelle, kapazitaet, end_geschaetzt`) als CSV, Zeitzone America/New_York, deduplizieren. Dafür fehlen in `venues_nyc.csv` noch setlist.fm-venueId und Team-Codes.
+4. **Event-Backfill** 01/2024 bis 12/2025: setlist.fm (Konzerte), Basketball, Football, weitere Auftritte, Großmessen im Javits Center (eigene Kategorie `trade_fair`); einheitliches Event-Schema (`event_id, venue_id, start_ts, end_ts, category, source, capacity, end_estimated`) als CSV, Zeitzone America/New_York, deduplizieren. Dafür fehlen in `venues_nyc.csv` noch setlist.fm-venueId und Team-Codes.
 5. Wetter und Kalender (Feiertage, Schulferien) beschaffen.
 
 ## Danach

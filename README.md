@@ -30,7 +30,7 @@ Research questions:
   Governors Ball, Global Citizen Festival, Radio City Music Hall, Kings Theatre, Maimonides Park,
   Coney Island Amphitheater and Javits Center
 - **Venue table:** `config/venues_nyc.csv` lists all 15 venues with capacity and coordinates; all are
-  in scope (`im_scope = ja`), there is no minimum capacity
+  in scope (`in_scope = yes`), there is no minimum capacity
 - **Stations:** 25 station complexes in `config/venue_stations.csv` (22 near venues, 3 control
   stations), see `docs/stationen_mapping.md`
 - **Excluded:** street fairs and small events, construction work, weather events

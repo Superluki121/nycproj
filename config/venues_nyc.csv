@@ -1,16 +1,16 @@
-venue_id,name,borough,kapazitaet,lat,lon,im_scope,notiz
-yankee_stadium,Yankee Stadium,Bronx,46500,40.829569,-73.926392,ja,Baseball 46500; bis 54000 bei Konzerten/Fussball
-governors_ball,Governors Ball (Flushing Meadows Corona Park),Queens,45000,40.743746,-73.84479,ja,Festival 3 Tage im Juni; Kapazitaet 40000 bis 50000 pro Tag nicht offiziell; pruefen
-citi_field,Citi Field,Queens,42000,40.756986,-73.845783,ja,
-arthur_ashe,Arthur Ashe Stadium,Queens,23700,40.749886,-73.847033,ja,US Open Ende Aug bis Anf Sep
-msg,Madison Square Garden,Manhattan,20000,40.750501,-73.993453,ja,Konzert 20000; NBA ca 19800; NHL ca 18000
-barclays,Barclays Center,Brooklyn,19000,40.68265,-73.974689,ja,Konzert 19000; NBA ca 17700
-columbia_wien,Columbia Robert K. Kraft Field (Lawrence A. Wien Stadium),Manhattan,17000,40.873224,-73.916452,ja,College Football; wenige Heimspiele im Herbst
-louis_armstrong,Louis Armstrong Stadium,Queens,14000,40.750944,-73.8455,ja,US Open; zeitgleich mit Arthur Ashe
-forest_hills,Forest Hills Stadium,Queens,14000,40.719703,-73.849808,ja,Open-Air-Konzerte im Sommer
-global_citizen,Global Citizen Festival (Central Park Great Lawn),Manhattan,60000,40.7813,-73.9665,ja,1 Tag Ende Sep; 2026 wegen Unwetter abgesagt
-maimonides_park,Maimonides Park,Brooklyn,9500,40.574444,-73.984167,ja,7000 Sitzplaetze plus bis 2500 Stehplaetze
-radio_city,Radio City Music Hall,Manhattan,6000,40.759722,-73.979167,ja,
-coney_island_amph,Coney Island Amphitheater,Brooklyn,5000,40.572879,-73.987922,ja,
-kings_theatre,Kings Theatre,Brooklyn,3000,40.645833,-73.9575,ja,
-javits,Javits Center,Manhattan,,40.7575,-74.0025,ja,Messe; keine feste Kapazitaet; nur bei erweitertem Scope
+venue_id,name,borough,capacity,lat,lon,in_scope,note
+yankee_stadium,Yankee Stadium,Bronx,46500,40.829569,-73.926392,yes,Baseball 46500; up to 54000 for concerts/soccer
+governors_ball,Governors Ball (Flushing Meadows Corona Park),Queens,45000,40.743746,-73.84479,yes,3-day festival in June; capacity 40000 to 50000 per day not official; to be checked
+citi_field,Citi Field,Queens,42000,40.756986,-73.845783,yes,
+arthur_ashe,Arthur Ashe Stadium,Queens,23700,40.749886,-73.847033,yes,US Open late Aug to early Sep
+msg,Madison Square Garden,Manhattan,20000,40.750501,-73.993453,yes,Concerts 20000; NBA approx. 19800; NHL approx. 18000
+barclays,Barclays Center,Brooklyn,19000,40.68265,-73.974689,yes,Concerts 19000; NBA approx. 17700
+columbia_wien,Columbia Robert K. Kraft Field (Lawrence A. Wien Stadium),Manhattan,17000,40.873224,-73.916452,yes,College football; few home games in the fall
+louis_armstrong,Louis Armstrong Stadium,Queens,14000,40.750944,-73.8455,yes,US Open; at the same time as Arthur Ashe
+forest_hills,Forest Hills Stadium,Queens,14000,40.719703,-73.849808,yes,Open-air concerts in summer
+global_citizen,Global Citizen Festival (Central Park Great Lawn),Manhattan,60000,40.7813,-73.9665,yes,1 day in late Sep; 2026 canceled due to severe weather
+maimonides_park,Maimonides Park,Brooklyn,9500,40.574444,-73.984167,yes,7000 seats plus up to 2500 standing
+radio_city,Radio City Music Hall,Manhattan,6000,40.759722,-73.979167,yes,
+coney_island_amph,Coney Island Amphitheater,Brooklyn,5000,40.572879,-73.987922,yes,
+kings_theatre,Kings Theatre,Brooklyn,3000,40.645833,-73.9575,yes,
+javits,Javits Center,Manhattan,,40.7575,-74.0025,yes,Trade fairs; no fixed capacity; only with extended scope

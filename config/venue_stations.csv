@@ -1,20 +1,20 @@
-venue_id,station_complex_id,station_complex,distanz_m,zuordnung
-arthur_ashe,448,Mets-Willets Point (7),540.0,manuell
+venue_id,station_complex_id,station_complex,distance_m,assignment
+arthur_ashe,448,Mets-Willets Point (7),540.0,manual
 barclays,339,"Bergen St (2,3)",205.0,radius
 barclays,617,"Atlantic Av-Barclays Ctr (2,3,4,5,B,D,N,Q,R)",294.0,radius
 barclays,176,Lafayette Av (C),390.0,radius
 barclays,292,Fulton St (G),500.0,radius
 citi_field,448,Mets-Willets Point (7),263.0,radius
 columbia_wien,297,215 St (1),432.0,radius
-coney_island_amph,58,"Coney Island-Stillwell Av (D,F,N,Q)",758.0,manuell
+coney_island_amph,58,"Coney Island-Stillwell Av (D,F,N,Q)",758.0,manual
+control,610,"Grand Central-42 St (4,5,6,7,S)",,control
+control,616,"Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)",,control
+control,620,"Borough Hall/Court St (2,3,4,5,R)",,control
 forest_hills,261,"Forest Hills-71 Av (E,F,M,R)",497.0,radius
 global_citizen,159,"81 St-Museum of Natural History (C,B)",476.0,radius
-governors_ball,448,Mets-Willets Point (7),1212.0,manuell
+governors_ball,448,Mets-Willets Point (7),1212.0,manual
 javits,471,34 St-Hudson Yards (7),187.0,radius
-kings_theatre,45,Beverley Rd (Q),623.0,manuell
-kontrolle,610,"Grand Central-42 St (4,5,6,7,S)",,kontrolle
-kontrolle,616,"Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)",,kontrolle
-kontrolle,620,"Borough Hall/Court St (2,3,4,5,R)",,kontrolle
+kings_theatre,45,Beverley Rd (Q),623.0,manual
 louis_armstrong,448,Mets-Willets Point (7),409.0,radius
 maimonides_park,58,"Coney Island-Stillwell Av (D,F,N,Q)",414.0,radius
 msg,164,"34 St-Penn Station (A,C,E)",199.0,radius
